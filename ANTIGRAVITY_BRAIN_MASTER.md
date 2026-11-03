@@ -97,10 +97,16 @@ Tous ces skills sont présents localement dans `.agent/skills/` et globalement d
                                        • vibe-code-cleanup   expert
 ```
 
-### 1. `ui-ux-pro-max`
+### 1. `ui-ux-pro-max` (v2.15.0 - Version Officielle & RTL Upgrade)
 - **Rôle :** Directeur Artistique & Ingénieur UI Senior.
 - **Règle absolue :** S'active automatiquement dès qu'un fichier d'interface visible (HTML, React, Vue, Flutter, template) est créé ou modifié.
-- **Capacités :** Fournit les tokens de design (échelles typographiques à ratio modulaire 1.25/1.333, système d'espacement sur grille de 8pt, contrastes WCAG AAA, harmonies chromatiques 60-30-10). Interdit formellement les designs fades ou stéréotypés.
+- **Capacités v2.15.0 :**
+  - **Moteur de recherche BM25 refondu** : Tolérance aux fautes de frappe, routage prédictif par intention, abstention propre en cas d'absence de correspondance.
+  - **Support RTL natif (`--rtl [full|partial|caveats]`)** : Gestion des interfaces arabes et hébraïques (inversion de layout, composants mirroirs).
+  - **Catalogue complet & à jour** : 79 styles UI (50 actifs + 29 complémentaires), 192 palettes et profils de raisonnement produit, 119 guidelines UX, 1 260 règles spécifiques réparties sur 22 stacks (React, Next.js, Vue, Nuxt, Svelte, Astro, Tailwind, Flutter, SwiftUI, Three.js, etc.).
+  - **Assets & Typo validés** : 1 934 polices Google Fonts vérifiées, 1 512 icônes Phosphor officielles et 105 icônes SVG sélectionnées.
+  - **Contrôles de dial** : Variance visuelle (`--variance`), intensité d'animation (`--motion` avec GSAP) et densité (`--density`).
+  - **Persistance Master/Overrides** : Sauvegarde propre dans `design-system/<projet>/MASTER.md`.
 
 ### 2. `tailwind-design-system`
 - **Rôle :** Spécialiste intégration frontend Tailwind CSS.
