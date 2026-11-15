@@ -1011,7 +1011,15 @@ def _write_persisted_file(path: Path, content: str, force: bool) -> None:
         else:
             # A same-filesystem hard link atomically publishes only if the
             # destination is absent. Losing writers get FileExistsError.
-            os.link(temp_name, path)
+            try:
+                os.link(temp_name, path)
+            except PermissionError:
+                # Windows sandboxes / some filesystems block hard links (WinError 5).
+                # Fall back to atomic O_CREAT | O_EXCL so concurrent non-force writes
+                # still allow at most one winner.
+                fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o666)
+                with os.fdopen(fd, 'w', encoding='utf-8') as exclusive_handle:
+                    exclusive_handle.write(content)
     finally:
         if temp_name and os.path.exists(temp_name):
             os.unlink(temp_name)

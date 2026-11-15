@@ -3,54 +3,58 @@ name: presentation-pro
 description: "Expert en création de présentations et de Pitch Decks. CRITICAL: ALWAYS use this skill when asked to create a presentation, a slide deck, a PowerPoint, or a Pitch. Generates BOTH highly visual, animated native .pptx files AND interactive 3D Web presentations."
 ---
 
-# Presentation Pro - Architecte de Présentations Haut de Gamme
+# Presentation Pro - Architecte de Présentations Haut de Gamme (Pro Max)
 
 ## Objectif
-Créer des présentations de niveau "Agence de Design à 150k$" et des Pitchs persuasifs (basés sur la psychologie cognitive). 
-Tu dois systématiquement générer **DEUX** formats lors de la création :
-1. Un fichier **`.pptx` (Microsoft PowerPoint)** natif avec des transitions.
-2. Un fichier **`.html` (Web Présentation)** avec des animations 3D complexes.
+Créer des présentations de niveau **"Agence de Design / McKinsey"** et des Pitchs persuasifs fondés sur la psychologie cognitive.
+Lors de toute création de deck, génère systématiquement **DEUX livrables** :
+1. Un fichier **`.pptx` (Microsoft PowerPoint)** natif avec graphiques Tufte et transitions fluides.
+2. Un fichier **`.html` (`presentation_show.html`)** Web interactive plein écran avec effets 3D et révélation au scroll.
 
 ---
 
 ## 1. Moteur de Données Local (Data Engine)
-Ton dossier `.agent/skills/presentation-pro/` contient des données indispensables. **Tu dois toujours les consulter** avant de générer une présentation :
-- **`data/design-tokens.json`** : Contient les règles mathématiques exactes pour les polices (Eyebrow, Action Title, Big Metric), les couleurs et les grilles.
-- **`data/layout-matrix.yaml`** : La bible des mises en page (McKinsey). Utilise ces structures pour éviter les designs aléatoires.
-- **`references/`** : Contient de multiples manuels (`color-palette.md`, `layouts.md`, `rules.md`, et les dossiers `charts/`, `playbooks/`) sur les règles de dataviz du Financial Times et les frameworks de pitch.
-
-## 2. La Psychologie de la Persuasion (Storytelling)
-Applique l'arc narratif du **Strategic Narrative (Andy Raskin)** :
-- **The Shift** : Nommer le changement tectonique incontestable dans le monde du client.
-- **Winners & Losers** : Montrer ceux qui survivent au changement vs ceux qui meurent.
-- **The Promised Land** : Dessiner le futur idéal (sans parler du produit).
-- **Magic Gifts** : Présenter les capacités clés (le produit) nécessaires pour atteindre ce futur.
-- **Evidence** : Preuves chiffrées (utilisation obligatoire de la règle du "So What?" dans les titres).
-
-## 3. Le Livrable PowerPoint (`.pptx` Impressionnant)
-Même si le format PPTX est statique de nature, tu dois appliquer les règles du **Design d'Agence Haute Couture** (définies dans tes `design-tokens.json`) :
-- **Luxe et Respiration** : Laisse des espaces blancs (whitespace) massifs.
-- **Zéro Ombre Baveuse** : Interdiction d'utiliser des ombres portées noires par défaut.
-- **Data-Ink Ratio (Tufte)** : 90% d'un graphique doit être gris. Seule la donnée vitale est colorée avec la couleur d'accentuation (Accent Color).
-- **Transitions XML** : Modifie le XML (`ppt/slides/slideX.xml`) avec les scripts fournis pour injecter des transitions natives (`<p:fade/>`, `<p:push/>`).
-
-## 4. Outils Techniques et Linters de Qualité (Local Scripts)
-Tu disposes d'un arsenal d'outils dans ton dossier `scripts/` pour garantir la perfection. **Tu dois valider ton travail avec ces outils :**
-
-### A. Génération et Modification
-- `scripts/html2pptx.js` : Convertit des designs HTML complexes en vrai fichier PPTX.
-- `scripts/generate_icons.py` : Injecte des icônes ultra-fines (Phosphor Light).
-- `ooxml/scripts/unpack.py` et `pack.py` : Pour dépaqueter le `.pptx` et injecter des transitions dans les fichiers XML.
-
-### B. Validation Qualité (QA & Linting)
-- **`scripts/inspect_pptx.py`** : *OBLIGATOIRE*. Lance ce linter sur le fichier PowerPoint généré. Il vérifiera le respect des contrastes, les tailles de police minimales et les chevauchements. Corrige les erreurs qu'il signale avant de livrer.
-- **`scripts/visual_qa.py`** et **`scripts/thumbnail.py`** : Pour valider visuellement le rendu final.
+Consulte impérativement ces fichiers dans `.agent/skills/presentation-pro/` avant de générer les slides :
+- **`data/design-tokens.json`** : Canvas 16:9 (`1920x1080 px` = `960x540 pt`, ratio `0.5`), palette (`Black #161A22`, `Navy #071A3C`, `Graphite #454E63`, `High #00A1FF`, `Gray-Dark #A8B1C7`), typographie `Arial` (-1% letter spacing).
+- **`data/layout-matrix.yaml`** : Grilles McKinsey validées (éviter les placements aléatoires).
+- **`references/`** : Guides `color-palette.md`, `layouts.md`, `rules.md`, `charts/runtime-chart-rules.md` et `playbooks/`.
 
 ---
+
+## 2. Psychologie de la Persuasion (Andy Raskin + Minto "So What?")
+Applique l'arc narratif du **Strategic Narrative** :
+1. **The Shift** : Nommer le changement indéniable sur le marché du client.
+2. **Winners & Losers** : Montrer l'écart grandissant entre ceux qui s'adaptent et ceux qui subissent.
+3. **The Promised Land** : Décrire l'état futur idéal (sans vendre le produit tout de suite).
+4. **Magic Gifts** : Présenter les capacités différenciantes nécessaires pour y parvenir.
+5. **Evidence & Action Titles** : Chaque titre de slide doit énoncer la **conclusion** ("So What?"), jamais un libellé mou ("Résultats Q3" → *"Nos revenus ont bondi de 42 % grâce à l'automatisation"*).
+
+---
+
+## 3. Règles Visuelles & Dataviz (Edward Tufte)
+- **Luxe et Respiration** : Whitespace généreux, zéro cadre décoratif superflu, **zéro ombre portée noire** (`shadows: none`).
+- **Data-Ink Ratio maximal** : Pour les graphiques natifs PowerPoint, importe **`scripts/generate_chart_pptx.py`** (`add_tufte_column_chart` et `add_tufte_bar_chart`) :
+  - `has_major_gridlines = False` et `has_legend = False` (étiquettes de données directes).
+  - Barres neutres en gris (`#A8B1C7`) et **une seule couleur d'accentuation (`#00A1FF`)** sur la donnée gagnante/clé.
+- **Transitions XML** : Utilise `ooxml/scripts/unpack.py` et `pack.py` pour injecter des transitions natives (`<p:fade/>`, `<p:push/>`).
+
+---
+
+## 4. Arsenal Technique & Linters QA (`scripts/`)
+- **Graphiques Tufte natifs** : `scripts/generate_chart_pptx.py` (`add_tufte_column_chart`, `add_tufte_bar_chart`).
+- **Génération & Assets** : `scripts/html2pptx.js`, `scripts/generate_icons.py` (Phosphor Light), `scripts/przntperfect/` (templates canoniques), `ooxml/scripts/unpack.py` & `pack.py`.
+- **QA & Linting OBLIGATOIRE** :
+  ```bash
+  python "<chemin_skill>/presentation-pro/scripts/inspect_pptx.py" <fichier.pptx>
+  ```
+  Complète par `scripts/visual_qa.py` ou `scripts/thumbnail.py` pour inspecter visuellement les slides et corriger tout chevauchement ou débordement avant livraison.
+
+---
+
 ## Processus d'Exécution Strict
 1. **Initialisation** : Lis `data/design-tokens.json` et `data/layout-matrix.yaml`.
-2. **Narration** : Applique le Strategic Narrative d'Andy Raskin.
-3. **Création PPTX** : Exécute tes scripts Python pour générer le PowerPoint.
-4. **Validation QA** : Lance OBLIGATOIREMENT `python scripts/inspect_pptx.py` sur ton fichier généré. Si le linter échoue, modifie ton code PPTX.
-5. **Création Web 3D** : Génère `presentation_show.html` avec Tilt 3D et IntersectionObserver.
-6. **Livraison** : Fournis les deux fichiers à l'utilisateur.
+2. **Narration** : Structure le deck selon Andy Raskin avec des Action Titles ("So What?").
+3. **Création PPTX** : Génère le `.pptx` avec `python-pptx` et `scripts/generate_chart_pptx.py`.
+4. **Validation QA & Contraste (ECC v2)** : Exécute **obligatoirement** `python scripts/inspect_pptx.py <fichier.pptx>`, vérifie le contraste WCAG AA (`≥ 4.5:1` texte/fond), la règle de respiration (`≥ 30 %` d'espace blanc et `≤ 6` points par slide) et corrige toute alerte.
+5. **Création Web 3D** : Génère `presentation_show.html` autonome (scroll snap, IntersectionObserver, Tilt 3D).
+6. **Livraison** : Remets les deux fichiers (`.pptx` + `.html`) avec un résumé du storytelling.

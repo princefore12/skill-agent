@@ -1,0 +1,11 @@
+{
+  "name": "mes-skill-harness",
+  "displayName": "Mes Skill Harness (ECC v2)",
+  "version": "2.0.0",
+  "description": "Sous-agents spécialisés (code-reviewer, security-reviewer, code-architect, e2e-runner, build-error-resolver), règles globales d'ingénierie et garde-fou sécuritaire inspirés d'ECC.",
+  "suggestedPrompts": [
+    "Fais relire mes dernières modifications par code-reviewer et security-reviewer",
+    "Demande à code-architect de concevoir le plan d'architecture avant de coder",
+    "Lance e2e-runner ou build-error-resolver pour corriger et valider les tests"
+  ]
+}

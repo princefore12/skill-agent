@@ -9,12 +9,12 @@ Utiliser le sous-agent navigateur (`browser`) pour se rendre sur l'application w
 
 ---
 
-## Phase 0 — Préparation
+## Phase 0 — Préparation & Blast Radius Safety (ECC v2)
 
-1. **Demander à l'utilisateur** :
-   - L'URL de l'application à tester.
-   - Les identifiants de test (utilisateur standard + administrateur) si nécessaire.
-   - Le périmètre : quelles sections/pages auditer en priorité.
+1. **Définir le périmètre et le niveau d'autorisation** :
+   - L'URL de l'application à tester (`localhost`/staging vs production).
+   - **Blast Radius Safety** : Sur une URL de production, l'audit reste **strictement en lecture seule** (zéro création/modification/suppression de données). Les tests de formulaires et mutations sont réservés à `localhost` ou à un environnement de staging dédié avec comptes de test.
+   - Les identifiants de test (utilisateur standard + administrateur) uniquement si requis sur staging/local.
 2. **Ne JAMAIS stocker** les identifiants dans un fichier, un log ou un artefact.
 
 ---
@@ -87,15 +87,17 @@ Utiliser le sous-agent navigateur (`browser`) pour se rendre sur l'application w
 9. **Récupération d'erreurs** : messages d'erreur clairs avec solution proposée, bouton "réessayer" en cas d'erreur réseau.
 10. **Aide et documentation** : onboarding des nouvelles fonctionnalités, liens d'aide accessibles.
 
-**Vérifications responsive** :
-- Pas de défilement horizontal parasite (tester de 320px à 1440px).
+**Vérifications responsive & Régression Visuelle (3 Viewports Canoniques ECC)** :
+- Captures d'écran et contrôle d'alignement obligatoires sur **3 largeurs standard** : `375px` (Mobile), `768px` (Tablette), `1440px` (Desktop).
+- Pas de défilement horizontal parasite, pas de décalage de layout (`CLS ≤ 0.1` / dérive visuelle > 5px).
 - Tailles des boutons tactiles ≥ 44×44px avec 8px d'espacement.
 - Prise en compte des encoches/Safe Areas sur mobile.
 
-**Détection des Dark Patterns** :
+**Détection des Dark Patterns & AI Slop** :
 - Pas de modale bloquante forcée sans bouton fermer.
 - Pas de messages manipulatoires d'urgence artificielle.
 - Option de désinscription/fermeture toujours visible.
+- Vérification visuelle rapide du design (contraste, absence de dégradés génériques clichés ou cartes cassées).
 
 ### Pilier 3 : ♿ Accessibilité (A11y)
 - **Navigation clavier** : peut-on remplir un formulaire et le soumettre entièrement au clavier (Tab, Enter) ?
@@ -106,10 +108,14 @@ Utiliser le sous-agent navigateur (`browser`) pour se rendre sur l'application w
 - **Langue de la page** : l'attribut `<html lang="...">` est-il présent et correct ?
 - **Contraste des couleurs** : le texte est-il lisible (ratio ≥ 4.5:1 pour le texte normal, ≥ 3:1 pour le texte large) ?
 
-### Pilier 4 : ⚙️ Santé Technique & Réseau
-- **Console propre** : zéro erreur JavaScript (`console.error`, exceptions non capturées) en navigation normale.
+### Pilier 4 : ⚙️ Santé Technique, Core Web Vitals & Réseau
+- **Console propre (filtrage du bruit tiers)** : Zéro erreur JavaScript applicative (`console.error`, exceptions non capturées). Distingue les erreurs critiques du code applicatif des bruits inoffensifs d'extensions/trackers tiers bloqués.
 - **Requêtes réseau** : aucune requête API en échec (404, 500, erreur CORS) non gérée.
-- **Temps de réponse** : les pages chargent-elles en moins de 3 secondes ?
+- **Core Web Vitals (`window.performance`)** :
+  - **LCP (Largest Contentful Paint)** `≤ 2.5s` (mesurable via `PerformanceObserver` `largest-contentful-paint`).
+  - **CLS (Cumulative Layout Shift)** `≤ 0.1` (zéro saut de mise en page pendant le chargement via `layout-shift`).
+  - **INP / Réactivité** `≤ 200ms` (aucun blocage notable du thread principal au clic/saisie).
+  - **TTFB / Chargement complet** : temps de réponse initial rapide (`performance.getEntriesByType('navigation')[0]`) et page utilisable en moins de 3 secondes.
 - **Fuite de données** : aucune stack trace d'erreur serveur affichée à l'utilisateur, aucun token/secret visible dans le `localStorage` ou le code source client.
 - **SEO & Métadonnées** : balise `<title>` présente (30-60 caractères), `<meta description>`, favicon, balises OpenGraph (`og:title`, `og:image`).
 - **En-têtes de sécurité HTTP** : vérifier la présence de `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Strict-Transport-Security`.
@@ -130,8 +136,14 @@ Utiliser le sous-agent navigateur (`browser`) pour se rendre sur l'application w
 
 ### Structure du rapport :
 
-#### 1. Résumé Exécutif
-> Note globale : X — Verdict en une phrase.
+#### 1. Résumé Exécutif & Verdict Gate (ECC v2)
+> **Verdict Mise en Production :** `[SHIP | SHIP WITH FIXES | DO NOT SHIP]`  
+> **Note globale :** X — Verdict en une phrase.
+
+Critères de décision :
+- **`SHIP`** : 0 bloquant, 0 majeur, tous les parcours critiques et CWV au vert.
+- **`SHIP WITH FIXES`** : 0 bloquant, améliorations mineures/majeures non bloquantes documentées.
+- **`DO NOT SHIP`** : au moins 1 bug bloquant, faille de contrôle d'accès, erreur console fatale ou régression mobile critique.
 
 #### 2. Tableau de Synthèse par Pilier
 | Pilier | Note | Nb problèmes |

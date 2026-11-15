@@ -10,6 +10,10 @@ Analyser l'intégralité du code source, de l'architecture et de l'infrastructur
 ---
 
 ## Phase 1 — Découverte Autonome (ne rien demander à l'utilisateur)
+0. **Lancer le script de reconnaissance rapide** :
+   ```bash
+   python "<chemin_skill>/audit-projet/scripts/project_recon.py" <chemin_projet>
+   ```
 1. **Cartographier le projet** : arborescence des dossiers, stack technique (langage, framework, ORM, base de données), fichiers de configuration (`package.json`, `requirements.txt`, `docker-compose.yml`, etc.).
 2. **Identifier les points d'entrée** : routes API, pages frontend, commandes CLI, workers/crons.
 3. **Repérer les frontières de confiance** : entrées utilisateur, appels externes, middleware d'authentification, gestion des rôles.
@@ -146,10 +150,19 @@ Terminer systématiquement par :
 
 ---
 
-## Contraintes Impératives
+## Contraintes Impératives & Pre-Report Gate (ECC v2)
 
+### Pre-Report Gate (4 Questions Obligatoires avant chaque signalement)
+Avant d'inscrire une anomalie dans le rapport, vérifie :
+1. **Localisation exacte** : puis-je citer `fichier:ligne` ?
+2. **Mode de défaillance concret** : quelle entrée ou quel état provoque exactement le bug ?
+3. **Contexte amont lu** : ai-je vérifié les appelants, middlewares ou schémas amont ?
+4. **Confiance > 80 %** : si la certitude est ≤ 80 %, écarte le soupçon ou ne le classe pas en critique/majeur.
+
+### Contraintes & Blacklist de Faux Positifs
 1. **NE JAMAIS modifier le code** sans l'autorisation explicite de l'utilisateur. Toujours présenter un diff et attendre la validation.
 2. **Maximum 10 remarques critiques** dans le rapport. Au-delà, signaler que le projet nécessite une refonte et proposer un plan d'action par lots.
 3. **Zéro spéculation** : chaque remarque doit être justifiée par un extrait de code, un pattern mesurable ou une référence (CWE, OWASP).
-4. **Zéro nitpick de style** : ne PAS commenter les préférences de formatage (tabs vs spaces, guillemets simples vs doubles) sauf si cela crée une incohérence dans le projet.
+4. **Blacklist anti-nitpicks** : ne signale PAS les constantes HTTP évidentes (`200`, `404`), ni les préférences de formatage pur, ni les suggestions de changer de framework/langage.
 5. **Toujours vérifier l'atteignabilité** : une vulnérabilité dans du code mort n'est pas une vulnérabilité critique.
+6. **Délégation recommandée** : sur un gros dépôt, délègue la relecture fine à `code-reviewer`, la sécurité à `security-reviewer` et les schémas SQL/ORM à `database-architect`.

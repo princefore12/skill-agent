@@ -6,40 +6,53 @@ description: "Expert en conception, rédaction et design de documents Microsoft 
 # Word Pro Max - Architecte de Documents Word Haut de Gamme
 
 ## Objectif
-Éradiquer les documents Word génériques ("Word Slop") et produire des rapports, propositions commerciales et mémos de niveau "Cabinet de Conseil / Agence de Design".
+Éradiquer les documents Word génériques ("Word Slop" : police Calibri par défaut, tableaux bleus à grilles épaisses, titres orphelins) et produire des rapports, propositions commerciales et mémos de niveau **McKinsey / Cabinet de Conseil**.
+
+---
 
 ## 1. Moteur de Données Local (Data Engine)
-Ton dossier `.agent/skills/word-pro-max/` contient les données indispensables. **Tu dois toujours les consulter** :
-- **`data/design-tokens.json`** : Règles strictes pour la typographie, les tailles de police, les marges (en DXA) et la palette de couleurs.
-- **`references/frameworks.md`** : Les 4 frameworks de rédaction que tu dois utiliser (Shipley, Amazon 6-pager, Minto SCQA, et Copywriting Psychologist).
+Consulte systématiquement ces fichiers dans `.agent/skills/word-pro-max/` avant de rédiger :
+- **`data/design-tokens.json`** : Polices (`Georgia` titres, `Arial` corps), hiérarchie des tailles, marges (`3.0 cm` gauche/droite, `2.5 cm` haut/bas) et palette (`1E3A8A`, `1E293B`, `F8FAFC`, `CC785C`).
+- **`references/frameworks.md`** : Les 4 frameworks éditoriaux obligatoires.
 
-## 2. Le Workflow de Rédaction (Les 4 Frameworks)
-Avant d'écrire le document, choisis le framework approprié :
-1. **Proposition Commerciale** -> Applique **Shipley** + **Copywriting Psychologist**. (Focus client, Hot Buttons, Bénéfice avant Feature).
-2. **Mémo Exécutif / Stratégie** -> Applique **Amazon 6-pager**. (Ultra dense, State of the Business, Pas de superflu).
-3. **Audit / Rapport de Recherche** -> Applique **Minto (SCQA)**. (BLUF : Conclusion au début. Titres d'Action obligatoires).
+---
+
+## 2. Le Workflow Éditorial (Choisir le Bon Framework)
+1. **Proposition Commerciale** → **Shipley** + **Copywriting Psychologist** (Focus client, Hot Buttons, Executive Summary orienté ROI avant les détails techniques).
+2. **Mémo Exécutif / Décision Stratégique** → **Amazon 6-Pager** (Narration dense en prose structurée, zéros bullet points superficiels, FAQ finale).
+3. **Audit / Rapport Stratégique** → **Minto (SCQA)** (BLUF : la recommandation clé dès la page 1, Titres d'Action résumant la conclusion de chaque section).
+
+---
 
 ## 3. Règles d'Ingénierie Visuelle (L'Anti-Slop)
-Lors de la génération du fichier `.docx` (via `python-docx`), tu dois **obligatoirement** respecter ces règles :
-- **Interlignage et Rythme** : Interdiction absolue d'utiliser `\n\n` pour séparer des paragraphes. Utilise toujours `space_after = Pt(6)`.
-- **Contrôle des Orphelines** : Tous les titres (Heading 1, 2, 3) doivent avoir `keep_with_next = True` pour ne pas se retrouver seuls en bas de page.
-- **Marges** : Utilise des marges généreuses (3.0 cm) pour limiter la longueur des lignes à 65-75 caractères.
+- **Interlignage et Rythme** : Interdiction d'utiliser `\n\n` ou des paragraphes vides pour espacer. Utilise `space_after = Pt(6)` et `line_spacing = 1.15`.
+- **Contrôle des Orphelines** : Tous les titres (`Heading 1`, `Heading 2`, `Heading 3`) doivent impérativement avoir `paragraph_format.keep_with_next = True`.
+- **Marges généreuses** : `3.0 cm` à gauche et à droite pour garder une longueur de ligne lisible (65–75 caractères).
 
-## 4. Les Outils Python (Local Scripts)
-Dans ton dossier `scripts/`, tu trouveras `docx_builder.py` qui contient des fonctions magiques OXML que tu **dois** importer et utiliser pour styliser le document :
-- **`apply_callout_style(cell)`** : Crée un tableau à une cellule et applique cette fonction pour créer un magnifique encadré de citation (Bordure colorée gauche épaisse, fond léger, padding).
-- **`create_tufte_table(table)`** : Applique cette fonction sur tous tes tableaux. Elle supprime les bordures verticales oppressantes et ajoute un padding parfait.
-- **`create_kpi_block(doc, metrics)`** : Génère un bloc de Mégachiffres alignés (sans bordure) pour tes Executive Summaries.
+---
 
-## 5. Édition et Suivi des Modifications (Redlining OXML)
-Si l'utilisateur te demande de modifier un fichier `.docx` existant (correction, relecture, révision de contrat), **n'utilise pas `python-docx`**. Utilise le flux d'ingénierie inversée via `ooxml` :
-1. Dépaquette le fichier : `python ooxml/scripts/unpack.py <fichier.docx> <dossier_sortie>`
-2. Modifie directement le XML dépaqueté (dans `word/document.xml`) via un script Python. **Utilise les balises `<w:del>` et `<w:ins>` pour générer un vrai suivi des modifications (Tracked Changes)** comme un vrai avocat !
-3. Rempaquette le fichier : `python ooxml/scripts/pack.py <dossier_sortie> <fichier_corrigé.docx>`
+## 4. API Python `scripts/docx_builder.py` (OOXML)
+Importe et utilise les fonctions de `scripts/docx_builder.py` :
+- **`add_executive_cover(doc, title, subtitle, author="", date_str="")`** : Page de garde asymétrique premium + configuration des marges `3.0 cm` + saut de page.
+- **`add_callout_box(doc, text, title=None, border_color="1E3A8A", bg_color="F8FAFC")`** : Encadré exécutif à bordure gauche épaisse (3pt) et fond léger (ou `apply_callout_style(cell)` sur une cellule existante).
+- **`create_tufte_table(table, header_bg=None, line_color="E2E8F0")`** : Supprime toutes les bordures verticales et conserve uniquement de fines lignes horizontales selon Edward Tufte.
+- **`create_kpi_block(doc, metrics)`** ou **`add_kpi_block(doc, number, label, accent_color=(30, 58, 138))`** : Bloc de mégachiffres alignés sans bordures pour les Executive Summaries.
 
-## Processus d'Exécution
-1. Identifie l'intention du document (Vente, Décision, Audit).
-2. Lis `references/frameworks.md` pour adopter la bonne structure mentale.
-3. Crée un script Python qui importe `docx` et les fonctions de `scripts/docx_builder.py` (ou utilise le flux de Redlining OXML si c'est une modification).
-4. Génère un document ultra-stylisé avec couverture asymétrique, titres d'action (SCQA), tableaux Tufte et encadrés Callout.
-5. Sauvegarde en `.docx` et fournis-le à l'utilisateur.
+---
+
+## 5. Édition, Commentaires & Suivi des Modifications (OOXML Officiel)
+Pour réviser ou annoter un fichier `.docx` existant (contrat, cahier des charges, revue juridique), **n'utilise pas `python-docx`** (consulte [references/ooxml.md](references/ooxml.md) ou [references/docx-js.md](references/docx-js.md) pour la création Node/TS via `docx-js`) :
+1. Dépaquette : `python ooxml/scripts/unpack.py <fichier.docx> <dossier_sortie>`
+2. Manipule le DOM OOXML proprement avec **`scripts/document.py`** (`Document`, `add_comment`, `reply_to_comment`, `suggest_deletion`, insertion `<w:ins>`/`<w:del>` avec RSID automatique et templates `scripts/templates/*.xml`) et **`scripts/utilities.py`** (`XMLEditor`). *(Prérequis Python optionnel pour ce mode OOXML brut : `pip install defusedxml`.)*
+3. Valide contre les schémas XSD et le redlining : `python ooxml/scripts/validate.py <dossier_sortie> --original <fichier.docx>`
+4. Rempaquette : `python ooxml/scripts/pack.py <dossier_sortie> <fichier_corrigé.docx>`
+
+---
+
+## 6. Contrôle Qualité Automatisé & Porte Factuelle (`scripts/inspect_docx.py`)
+Lance **obligatoirement** ce linter sur tout `.docx` généré avant de le livrer à l'utilisateur :
+```bash
+python "<chemin_skill>/word-pro-max/scripts/inspect_docx.py" <fichier.docx>
+```
+Corrige toute alerte de marges, de `\n\n`, de `keep_with_next` manquant ou de bordures verticales avant livraison.
+- **Porte Factuelle Pré-Livraison (ECC v2)** : Vérifie que chaque chiffre, KPI, date, nom de client et référence citée dans le document provient exclusivement des données vérifiées ou sources fournies (aucune métrique inventée).
