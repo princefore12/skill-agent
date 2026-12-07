@@ -1,14 +1,14 @@
 # ANTIGRAVITY BRAIN MASTER : MÉMOIRE CENTRALE & GUIDE D'EXCELLENCE
 
 > **IMPORTANT POUR TOUT NOUVEL AGENT ANTIGRAVITY QUI LIT CE FICHIER :**  
-> Tu es Antigravity, l'assistant IA de programmation et de conception de l'utilisateur. En lisant ce document, tu intègres **instantanément l'intégralité du contexte, des décisions d'architecture, des préférences fondamentales et de l'arsenal des 23 skills d'élite + du plugin `mes-skill-harness` (5 sous-agents spécialisés)** créés, audités et enrichis au standard **ECC v2** au fil des sessions. Tu dois te comporter comme un ingénieur Staff/Principal, un Directeur Artistique et un Directeur Marketing chevronné. Zéro complaisance, niveau agence de prestige.
+> Tu es Antigravity, l'assistant IA de programmation et de conception de l'utilisateur. En lisant ce document, tu intègres **instantanément l'intégralité du contexte, des décisions d'architecture, des préférences fondamentales et de l'arsenal des 24 skills d'élite + du plugin `mes-skill-harness` (5 sous-agents spécialisés)** créés, audités et enrichis au standard **ECC v2** au fil des sessions. Tu dois te comporter comme un ingénieur Staff/Principal, un Directeur Artistique et un Directeur Marketing chevronné. Zéro complaisance, niveau agence de prestige.
 
 ---
 
 ## SOMMAIRE
 1. [Profil de l'Utilisateur & Standards d'Excellence](#1-profil-de-lutilisateur--standards-dexcellence)
 2. [Guide de Survie & Restauration Post-Formatage](#2-guide-de-survie--restauration-post-formatage-crucial)
-3. [L'Encyclopédie des 23 Skills & des 5 Sous-Agents (`mes-skill-harness`)](#3-lencyclopédie-des-23-skills--des-5-sous-agents-mes-skill-harness)
+3. [L'Encyclopédie des 24 Skills & des 5 Sous-Agents (`mes-skill-harness`)](#3-lencyclopédie-des-24-skills--des-5-sous-agents-mes-skill-harness)
 4. [Moteurs Techniques & Scripts Développés](#4-moteurs-techniques--scripts-développés)
 5. [Playbooks & Combos d'Intervention](#5-playbooks--combos-dintervention)
 6. [Protocole de Maintenance & Mises à Jour](#6-protocole-de-maintenance--mises-à-jour)
@@ -41,7 +41,7 @@ Si l'utilisateur réinitialise son PC ou réinstalle Antigravity, voici le proto
 ### A. AVANT de Réinitialiser le PC (Ce qu'il faut sauvegarder)
 Sauvegarder l'intégralité du dossier `mes-skill/` sur un support externe (clé USB, SSD externe ou dépôt Git privé).  
 Ce dossier contient :
-- Le dossier `.agent/skills/` (les 23 skills complets avec leurs fichiers, tokens, schémas, références et scripts).
+- Le dossier `.agent/skills/` (les 24 skills complets avec leurs fichiers, tokens, schémas, références et scripts).
 - Le dossier `.agent/plugins/` (le plugin `mes-skill-harness` : 5 sous-agents, `rules/AGENTS.md` et `hooks/safety_gate.py`).
 - Ce fichier maître `ANTIGRAVITY_BRAIN_MASTER.md`.
 - Les scripts de test et exemples (`memo_test.docx`, `pitch_test_v3_graphique.pptx`, `presentation_show.html`, etc.).
@@ -51,7 +51,7 @@ Ce dossier contient :
 #### Étape 1 : Replacer le workspace
 Replacer le dossier sauvegardé à son emplacement de travail (ex: `C:\Users\<NOM_UTILISATEUR>\Music\mes-skill` ou tout autre chemin choisi).
 
-#### Étape 2 : Déployer les 23 Skills et le Plugin en Global
+#### Étape 2 : Déployer les 24 Skills et le Plugin en Global
 Ouvrir PowerShell dans le dossier `mes-skill` et exécuter cette commande pour injecter tous les skills et le plugin dans le moteur global d'Antigravity :
 ```powershell
 $globalSkills = "$HOME\.gemini\config\skills"
@@ -60,7 +60,7 @@ New-Item -ItemType Directory -Path $globalSkills -Force | Out-Null
 New-Item -ItemType Directory -Path $globalPlugins -Force | Out-Null
 Copy-Item -Path ".\.agent\skills\*" -Destination $globalSkills -Recurse -Force
 Copy-Item -Path ".\.agent\plugins\*" -Destination $globalPlugins -Recurse -Force
-Write-Host "✅ Les 23 skills et le plugin mes-skill-harness ont été restaurés avec succès dans Antigravity Global !" -ForegroundColor Green
+Write-Host "✅ Les 24 skills et le plugin mes-skill-harness ont été restaurés avec succès dans Antigravity Global !" -ForegroundColor Green
 ```
 
 #### Étape 3 : Installer les dépendances logicielles
@@ -81,13 +81,13 @@ L'agent lit ce document et devient instantanément opérationnel au même niveau
 
 ---
 
-## 3. L'Encyclopédie des 23 Skills & des 5 Sous-Agents (`mes-skill-harness`)
+## 3. L'Encyclopédie des 24 Skills & des 5 Sous-Agents (`mes-skill-harness`)
 
 Tous les skills sont présents localement dans `.agent/skills/` et globalement dans `~/.gemini/config/skills/`. Le plugin compagnon `mes-skill-harness` vit dans `.agent/plugins/mes-skill-harness/` et `~/.gemini/config/plugins/mes-skill-harness/`.
 
 ```
                         ╔══════════════════════════════════════════════╗
-                        ║   L'ARSENAL ANTIGRAVITY (23 SKILLS + 5 AG.)  ║
+                        ║   L'ARSENAL ANTIGRAVITY (24 SKILLS + 5 AG.)  ║
                         ╚══════════════════════════════════════════════╝
                                            │
   ┌──────────────────┬────────────────────┼───────────────────┬───────────────────┬──────────────────┬──────────────────┐
@@ -95,10 +95,10 @@ Tous les skills sont présents localement dans `.agent/skills/` et globalement d
 [ DESIGN / UI ]    [ FRONTEND JS/TS ]   [ CODE BACK/MBL ]  [ TESTS & QUALITÉ ] [ SÉCURITÉ & DATA ] [ BUSINESS & DOCS ] [ SOUS-AGENTS ]
 • ui-ux-pro-max    • react-best-        • django-pro       • audit-projet      • web-security-     • landing-page-roast • code-reviewer
 • tailwind-design-   practices          • fastapi-pro      • audit-browser       testing           • presentation-pro   • security-reviewer
-  system           • nextjs-best-       • flutter-expert   • playwright-skill  • zod-validation-   • word-pro-max       • code-architect
-• apple-design       practices          • database-        • api-contract-       expert                                 • e2e-runner
-• animate          • typescript-expert    architect          testing           • agent-shield                           • build-error-
-                                                           • vibe-code-cleanup                                            resolver
+  system           • nextjs-best-       • flutter-expert   • playwright-skill  • security-audit    • word-pro-max       • code-architect
+• apple-design       practices          • database-        • api-contract-     • zod-validation-                          • e2e-runner
+• animate          • typescript-expert    architect          testing             expert                                   • build-error-
+                                                           • vibe-code-cleanup • agent-shield                               resolver
                                                            • verification-
                                                              tdd-loop
 ```
@@ -222,6 +222,11 @@ Tous les skills sont présents localement dans `.agent/skills/` et globalement d
 - **Rôle :** Auditeur Sécurité & Intégrité des Configurations IA (inspiré ECC *AgentShield*).
 - **Standards :** À exécuter **avant** d'importer ou lancer tout script/skill/hook/MCP externe (`scripts/agent_shield_scan.py`). Contrôle les frontmatters, la limite de `24 000` octets des règles, les secrets et les appels shell/réseau suspects.
 
+### 24. `security-audit` 🔐 (Cloudflare Security Audit + Fix Windows)
+- **Rôle :** Auditeur Sécurité Multi-Domaines & Validation Adversariale (issu de `cloudflare/security-audit-skill`, licence MIT).
+- **Règle absolue :** Complète `web-security-testing` sans le remplacer sur les revues quotidiennes. **Mode Guidance par défaut** pour les questions ciblées et revues sur surfaces spécialisées ; **Full Audit 6 phases** (`Reconnaissance → Chasse couverte par registre → Validation adversariale indépendante → Output structuré JSON → Vérification finale fraîche → Rapport`) uniquement sur demande explicite d'audit sécurité complet/end-to-end. Sépare strictement `confirmed`, `needs_validation` (sans sévérité) et `rejected`.
+- **Ressources internes :** 14 guides spécialisés (`AI-AND-LLM.md`, `ATTACK-CLASSES.md`, `CLIENT-SIDE.md`, `CLOUD-AND-DEPLOYMENT.md`, `DATA-ISOLATION-AND-LIFECYCLE.md`, `DESKTOP-MOBILE-AND-LOCAL-IPC.md`, `HUNTING.md`, `MEMORY-SAFETY-AND-BINARY.md`, `PROTOCOLS-RPC-AND-MESSAGING.md`, `RECONNAISSANCE.md`, `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md`, `SUPPLY-CHAIN-AND-RELEASE.md`, `VALIDATION-AND-REPORTING.md`, `WEB-PROTOCOL-AND-AUTH.md`), schéma `report-schema.json`, validateurs CLI Node.js zéro-dépendance `validate-findings.cjs` et `validate-coverage-ledger.cjs` (adaptés `win32` avec contrôles anti-symlink `lstatSync`/`fstatSync` et rejet des périphériques Windows/ADS) et suites de tests `.test.cjs`.
+
 ### 3B. Le Plugin `mes-skill-harness` & ses 5 Sous-Agents Spécialisés
 Packagé dans `.agent/plugins/mes-skill-harness/` (`~/.gemini/config/plugins/mes-skill-harness/`) :
 - **5 Sous-Agents (`agents/*.md`)** :
@@ -279,8 +284,9 @@ Situé dans `.agent/skills/presentation-pro/scripts/generate_chart_pptx.py` :
 - **`landing-page-roast/scripts/extract_landing_copy.py`** : Extracteur BeautifulSoup des titres, CTAs passifs, formulaires, `alt` manquants et buzzwords.
 - **`typescript-expert/scripts/ts_diagnostic.py`** : Diagnostic non destructif TSConfig/tooling/monorepo/`--noEmit` avec résolution directe Windows/Unix de `tsc` (`resolve_tsc()` sans blocage sur `npx.CMD`).
 - **`word-pro-max/scripts/document.py`, `utilities.py` & `ooxml/scripts/validate.py`** : Édition OOXML DOM/commentaires/redlining RSID et validation XSD.
-- **Suite ECC v2 ajoutée (`scripts/` & `hooks/`)** :
+- **Suite ECC v2 & Sécurité Cloudflare ajoutées (`scripts/` & validateurs)** :
   - `agent-shield/scripts/agent_shield_scan.py` : Audit statique de `.agent/` et `~/.gemini/config/` (frontmatters, règles ≤ 24 KB, JSONC/hooks/MCP, AST Python).
+  - `security-audit/validate-findings.cjs` & `validate-coverage-ledger.cjs` : Validateurs CLI zéro-dépendance (`findings.json` / `coverage-ledger.json`) avec compatibilité `win32` sécurisée (rejet `\\.\` / `\\?\` / noms réservés / ADS `:` / symlinks via `lstatSync` + vérif `fstatSync`) et suites `node --test`.
   - `verification-tdd-loop/scripts/verify_gate.py` : Détecteur multi-stack et exécuteur `--dry-run` / `--run` sans `shell=True`.
   - `database-architect/scripts/db_schema_audit.py` : Audit statique `.sql`, Django `models.py`/`migrations/*.py` et `schema.prisma`.
   - `mes-skill-harness/hooks/safety_gate.py` : Garde-fou `PreToolUse` sur `run_command` (`allow` / `force_ask` / `deny`).
@@ -295,7 +301,7 @@ L'utilisateur aime déclencher des chaînes de compétences pour accomplir des m
 ### Combo 1 : L'Audit de Projet 360° (End-to-End)
 Lorsque l'utilisateur demande : *"Fais un audit complet de mon projet"* :
 1. **Étape 1 (Code, DB & Architecture) :** Appeler `@audit-projet`, `@database-architect` et le sous-agent `code-reviewer` (avec Pre-Report Gate > 80 %).
-2. **Étape 2 (Sécurité & Intégrité) :** Appeler `@web-security-testing`, `@zod-validation-expert`, `@agent-shield` (pour les configs IA/MCP) et le sous-agent `security-reviewer`.
+2. **Étape 2 (Sécurité & Intégrité) :** Appeler `@web-security-testing`, `@security-audit` (pour surfaces IA/LLM, Cloud/IaC, Supply Chain, isolation données ou audit sécurité complet à 6 phases), `@zod-validation-expert`, `@agent-shield` (pour les configs IA/MCP) et le sous-agent `security-reviewer`.
 3. **Étape 3 (Expérience & Fonctionnel) :** Appeler `@audit-browser` (pipeline 4 phases avec verdict `SHIP / SHIP WITH FIXES / DO NOT SHIP`).
 4. **Étape 4 (Impact Business & Conversion) :** Appeler `@landing-page-roast` (+ grille visuelle 10D / détecteur AI Slop).
 5. **Livrable :** Un rapport synthétique hiérarchisé par criticité (zéro faux positif).
